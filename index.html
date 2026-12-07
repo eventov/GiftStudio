@@ -7,19 +7,17 @@
 <meta name="description" content="Giftly – התראות, אפקטים וווידג׳טים בזמן אמת לשידורי TikTok LIVE">
 <meta property="og:title" content="Giftly">
 <meta property="og:description" content="Giftly – התראות, אפקטים וווידג׳טים בזמן אמת לשידורי TikTok LIVE">
-<meta property="og:image" content="icon.ico">
-<link rel="icon" href="icon.ico">
+<meta property="og:image" content="ic0n.ico">
+<link rel="icon" href="ic0n.ico">
 <style>
   :root{
-    --bg:#030305;
-    --surface:#0a0a0f;
-    --surface-hover:#101018;
-    --text:#f8f8fc;
-    --muted:#8e8ea8;
-    --accent:#ff2d6f;
-    --accent2:#22d3ee;
-    --border:rgba(255,255,255,.08);
-    --border-hover:rgba(255,255,255,.18);
+    --bg:#020203;
+    --surface:#09090b;
+    --surface-hover:#111115;
+    --text:#ffffff;
+    --muted:#9a9aa6;
+    --border:rgba(255,255,255,.1);
+    --border-hover:rgba(255,255,255,.26);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -36,16 +34,16 @@
   /* סרגל עליון */
   nav{
     position:sticky;top:0;z-index:20;
-    background:rgba(3,3,5,.78);
+    background:rgba(2,2,3,.82);
     backdrop-filter:blur(16px);
     border-bottom:1px solid var(--border);
   }
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
   .logo{font-weight:900;font-size:1.38rem;display:flex;align-items:center;gap:10px;letter-spacing:.4px}
-  .logo img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 20px rgba(255,45,111,.3)}
+  .logo img{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);filter:grayscale(100%) contrast(1.1)}
   .live-pill{
-    font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;
-    background:rgba(34,211,238,.1);color:var(--accent2);border:1px solid rgba(34,211,238,.28);
+    font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,.07);color:#e4e4e7;border:1px solid var(--border-hover);
   }
   nav ul{list-style:none;display:flex;gap:28px;color:var(--muted);font-weight:500}
   nav ul a{transition:.2s}
@@ -54,23 +52,21 @@
   /* אזור פתיחה */
   .hero{
     text-align:center;
-    padding:118px 0 96px;
+    padding:122px 0 98px;
     position:relative;
     overflow:hidden;
   }
   .hero::before{
-    content:"";position:absolute;inset:-30%;z-index:-2;
-    background:
-      radial-gradient(circle at 28% 25%,rgba(255,45,111,.16),transparent 42%),
-      radial-gradient(circle at 72% 65%,rgba(34,211,238,.12),transparent 42%);
+    content:"";position:absolute;inset:-25%;z-index:-2;
+    background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.08),transparent 48%);
   }
   .hero::after{
     content:"";position:absolute;inset:0;z-index:-1;
     background-image:
-      linear-gradient(to right,rgba(255,255,255,.025) 1px,transparent 1px),
-      linear-gradient(to bottom,rgba(255,255,255,.025) 1px,transparent 1px);
+      linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);
     background-size:48px 48px;
-    mask-image:radial-gradient(circle at center,black 30%,transparent 78%);
+    mask-image:radial-gradient(circle at center,black 28%,transparent 76%);
   }
 
   .top-badge{
@@ -78,14 +74,14 @@
     padding:7px 16px;border-radius:999px;
     background:rgba(255,255,255,.04);
     border:1px solid var(--border-hover);
-    color:#d4d4e8;
+    color:#e4e4e7;
     font-size:.88rem;font-weight:600;
     margin-bottom:24px;
   }
   .top-badge span{
     width:8px;height:8px;border-radius:50%;
-    background:#22c55e;
-    box-shadow:0 0 10px #22c55e;
+    background:#ffffff;
+    box-shadow:0 0 10px rgba(255,255,255,.7);
   }
 
   .hero h1{
@@ -96,31 +92,13 @@
     letter-spacing:-.5px;
   }
   .hero h1 span{
-    background:linear-gradient(90deg,var(--accent),#c084fc,var(--accent2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    color:#d4d4d8;
   }
   .hero p{
     color:var(--muted);
     font-size:1.16rem;
     max-width:630px;
-    margin:0 auto 36px;
-  }
-
-  /* טקסט צבעוני גדול מעל הכפתור */
-  .free-promo{
-    font-size:clamp(1.9rem,4.2vw,2.75rem);
-    font-weight:900;
-    margin-bottom:18px;
-    background:linear-gradient(90deg,#ff2d6f,#fbbf24,#22d3ee,#a855f7);
-    background-size:200% auto;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    animation:shine 3s linear infinite;
-    filter:drop-shadow(0 0 22px rgba(255,45,111,.25));
-  }
-  @keyframes shine{
-    to{background-position:200% center}
+    margin:0 auto 40px;
   }
 
   /* כפתורים מגנטיים נמתחים */
@@ -145,7 +123,7 @@
     cursor:pointer;
     user-select:none;
     will-change:transform;
-    transition:transform .45s cubic-bezier(.16,1,.3,1), box-shadow .3s ease, border-color .3s ease;
+    transition:transform .45s cubic-bezier(.16,1,.3,1), box-shadow .3s ease, border-color .3s ease, background .25s ease;
     overflow:hidden;
   }
   .magnetic-btn.is-active{
@@ -170,19 +148,22 @@
     z-index:1;
     opacity:0;
     transition:opacity .25s ease;
-    background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 70%);
+    background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),transparent 70%);
     pointer-events:none;
   }
   .magnetic-btn:hover::before{opacity:1}
 
   .btn-main{
-    background:linear-gradient(135deg,var(--accent),#ff5286);
-    color:#fff;
-    border:1px solid rgba(255,255,255,.16);
-    box-shadow:0 12px 34px rgba(255,45,111,.32);
+    background:#ffffff;
+    color:#050507;
+    border:1px solid #ffffff;
+    box-shadow:0 12px 32px rgba(255,255,255,.14);
+  }
+  .btn-main::before{
+    background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(0,0,0,.14),transparent 70%);
   }
   .btn-main:hover{
-    box-shadow:0 18px 46px rgba(255,45,111,.5);
+    box-shadow:0 18px 44px rgba(255,255,255,.24);
   }
 
   .btn-ghost{
@@ -192,10 +173,10 @@
   }
   .btn-ghost:hover{
     background:var(--surface-hover);
-    border-color:rgba(255,255,255,.32);
+    border-color:#ffffff;
   }
 
-  .small{color:var(--muted);font-size:.9rem;margin-top:16px}
+  .small{color:var(--muted);font-size:.9rem;margin-top:18px}
 
   /* מקטעים וכרטיסים */
   section{padding:86px 0}
@@ -212,13 +193,14 @@
   .card:hover{
     transform:translateY(-5px);
     background:var(--surface-hover);
-    border-color:rgba(255,45,111,.45);
+    border-color:var(--border-hover);
   }
   .card .ic{
     width:48px;height:48px;border-radius:14px;
-    display:grid;place-items:center;font-size:1.45rem;
-    background:rgba(255,255,255,.03);
-    border:1px solid var(--border);
+    display:grid;place-items:center;font-size:1.35rem;font-weight:800;
+    background:#040405;
+    color:#ffffff;
+    border:1px solid var(--border-hover);
     margin-bottom:16px;
   }
   .card h3{margin-bottom:8px;font-size:1.15rem}
@@ -236,8 +218,8 @@
   .step::before{
     counter-increment:s;content:counter(s);flex:none;
     width:44px;height:44px;border-radius:50%;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#fff;
+    background:#ffffff;color:#050507;
+    display:grid;place-items:center;font-weight:900;font-size:1.15rem;
   }
 
   details{
@@ -246,20 +228,20 @@
     border-radius:16px;padding:18px 22px;margin-bottom:12px;
     max-width:760px;margin-inline:auto;transition:.2s;
   }
-  details[open]{border-color:rgba(34,211,238,.4)}
+  details[open]{border-color:var(--border-hover)}
   summary{cursor:pointer;font-weight:700;list-style:none}
   summary::-webkit-details-marker{display:none}
   details p{color:var(--muted);margin-top:10px}
 
   .cta{
     text-align:center;
-    background:radial-gradient(circle at top,rgba(255,45,111,.12),transparent 60%),var(--surface);
+    background:radial-gradient(circle at top,rgba(255,255,255,.07),transparent 60%),var(--surface);
     border:1px solid var(--border-hover);
     border-radius:28px;padding:68px 24px;
   }
 
   footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);text-align:center;font-size:.9rem}
-  footer a{text-decoration:underline}
+  footer a{text-decoration:underline;color:#e4e4e7}
 
   @media (max-width:640px){
     nav ul{display:none}
@@ -273,7 +255,7 @@
 <nav>
   <div class="wrap">
     <a href="#top" class="logo">
-      <img src="icon.ico" alt="" onerror="this.style.display='none'">
+      <img src="ic0n.ico" alt="" onerror="this.style.display='none'">
       <span>Giftly</span>
       <span class="live-pill">LIVE</span>
     </a>
@@ -291,12 +273,10 @@
     <h1>תהפכו כל מתנה בלייב<br><span>לשואו על המסך עם Giftly</span></h1>
     <p>Giftly היא תוכנה נלווית ל-TikTok LIVE Studio שמוסיפה לשידור התראות, אפקטים וווידג'טים שמגיבים בזמן אמת למתנות, לעוקבים ולצ'אט.</p>
 
-    <div class="free-promo">חינם לשבוע!!!</div>
-
     <div class="actions-row">
-      <!-- הקובץ Giftly.zip צריך להיות באותה תיקייה כמו index.html -->
+      <!-- הקובץ Giftly.zip והאייקון ic0n.ico צריכים להיות באותה תיקייה כמו index.html -->
       <a class="magnetic-btn btn-main" href="Giftly.zip" download="Giftly.zip" id="download">
-        <span class="btn-label">⬇ הורדה ל-Windows (ZIP)</span>
+        <span class="btn-label">↓ הורדה ל-Windows (ZIP)</span>
       </a>
       <a class="magnetic-btn btn-ghost" href="#features">
         <span class="btn-label">מה יש ב-Giftly?</span>
@@ -311,10 +291,10 @@
     <h2>מה Giftly יודעת לעשות</h2>
     <p class="sub">כל מה שצריך לשידור חי, בלי סיבוכים</p>
     <div class="grid">
-      <div class="card"><div class="ic">🎁</div><h3>התראות מתנות</h3><p>כל מתנה, עוקב חדש או שיתוף מופיעים על המסך עם השם של הצופה, אנימציה וסאונד.</p></div>
-      <div class="card"><div class="ic">⚡</div><h3>אפקטים לפי אירוע</h3><p>מגדירים מה קורה כשנשלחת מתנה מסוימת או כשכותבים פקודה בצ'אט: אפקט, סרטון או סאונד.</p></div>
-      <div class="card"><div class="ic">🏆</div><h3>ווידג'טים ללייב</h3><p>תורם מוביל, מונה עוקבים ועוד ווידג'טים שמתעדכנים לבד במהלך השידור.</p></div>
-      <div class="card"><div class="ic">🎥</div><h3>מתחבר ל-LIVE Studio</h3><p>מדביקים קישור אחד כמקור ב-TikTok LIVE Studio, וזה עובד בלי הגדרות מסובכות.</p></div>
+      <div class="card"><div class="ic">01</div><h3>התראות מתנות</h3><p>כל מתנה, עוקב חדש או שיתוף מופיעים על המסך עם שם הצופה, אנימציה וסאונד.</p></div>
+      <div class="card"><div class="ic">02</div><h3>אפקטים לפי אירוע</h3><p>מגדירים מה קורה כשנשלחת מתנה מסוימת או כשכותבים פקודה בצ'אט: אפקט, סרטון או סאונד.</p></div>
+      <div class="card"><div class="ic">03</div><h3>ווידג'טים ללייב</h3><p>תורם מוביל, מונה עוקבים ועוד ווידג'טים שמתעדכנים לבד במהלך השידור.</p></div>
+      <div class="card"><div class="ic">04</div><h3>מתחבר ל-LIVE Studio</h3><p>מדביקים קישור אחד כמקור ב-TikTok LIVE Studio, וזה עובד בלי הגדרות מסובכות.</p></div>
     </div>
   </div>
 </section>
@@ -347,10 +327,9 @@
     <div class="cta">
       <h2>מוכנים לשדרג את הלייב?</h2>
       <p class="sub">התקנה בדקה</p>
-      <div class="free-promo">חינם לשבוע!!!</div>
       <div class="actions-row">
         <a class="magnetic-btn btn-main" href="Giftly.zip" download="Giftly.zip">
-          <span class="btn-label">⬇ הורדה עכשיו (ZIP)</span>
+          <span class="btn-label">↓ הורדה עכשיו (ZIP)</span>
         </a>
       </div>
     </div>
