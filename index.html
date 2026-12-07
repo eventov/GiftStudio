@@ -29,6 +29,7 @@
     overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
   .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 
   /* סרגל עליון */
@@ -243,10 +244,97 @@
   footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);text-align:center;font-size:.9rem}
   footer a{text-decoration:underline;color:#e4e4e7}
 
+  /* חלון סרטון + הבנתי + הורדה */
+  .dl-modal{
+    position:fixed;inset:0;z-index:60;
+    display:none;align-items:center;justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.84);
+    backdrop-filter:blur(12px);
+    opacity:0;
+    transition:opacity .22s ease;
+  }
+  .dl-modal.is-open{display:flex;opacity:1}
+
+  .dl-box{
+    width:100%;max-width:680px;
+    background:#09090b;
+    border:1px solid var(--border-hover);
+    border-radius:24px;
+    padding:24px;
+    box-shadow:0 28px 80px rgba(0,0,0,.85);
+    transform:translateY(14px) scale(.98);
+    transition:transform .25s cubic-bezier(.16,1,.3,1);
+  }
+  .dl-modal.is-open .dl-box{transform:translateY(0) scale(1)}
+
+  .dl-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .dl-head h3{font-size:1.15rem;font-weight:800}
+  .dl-close{
+    width:36px;height:36px;border-radius:10px;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    color:#fff;font-size:1.1rem;cursor:pointer;
+    display:grid;place-items:center;transition:.2s;
+  }
+  .dl-close:hover{background:rgba(255,255,255,.14);border-color:var(--border-hover)}
+
+  .video-wrap{
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    background:#000;
+    border:1px solid var(--border);
+    aspect-ratio:16/9;
+  }
+  .video-wrap video{
+    width:100%;height:100%;display:block;object-fit:cover;
+  }
+
+  .dl-footer{
+    margin-top:18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .btn-understood{
+    width:100%;
+    padding:14px 20px;
+    border-radius:14px;
+    background:#141418;
+    color:#e4e4e7;
+    border:1px solid var(--border-hover);
+    font-weight:700;font-size:1rem;
+    cursor:pointer;transition:.2s;
+  }
+  .btn-understood:hover{background:#1c1c22;border-color:#ffffff}
+  .btn-understood.is-confirmed{
+    background:rgba(255,255,255,.12);
+    border-color:#ffffff;
+    color:#ffffff;
+  }
+
+  .btn-final-dl{
+    width:100%;
+    padding:16px 24px;
+    border-radius:14px;
+    background:#ffffff;
+    color:#050507;
+    border:1px solid #ffffff;
+    font-weight:900;font-size:1.06rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    transition:.2s;
+  }
+  .btn-final-dl:hover{background:#e4e4e7}
+
   @media (max-width:640px){
     nav ul{display:none}
     .hero{padding:90px 0 76px}
     .magnetic-btn{width:100%}
+    .dl-box{padding:18px}
   }
 </style>
 </head>
@@ -274,10 +362,9 @@
     <p>Giftly היא תוכנה נלווית ל-TikTok LIVE Studio שמוסיפה לשידור התראות, אפקטים וווידג'טים שמגיבים בזמן אמת למתנות, לעוקבים ולצ'אט.</p>
 
     <div class="actions-row">
-      <!-- הקובץ Giftly.zip והאייקון ic0n.ico צריכים להיות באותה תיקייה כמו index.html -->
-      <a class="magnetic-btn btn-main" href="Giftly.zip" download="Giftly.zip" id="download">
+      <button type="button" class="magnetic-btn btn-main" data-open-download id="download">
         <span class="btn-label">↓ הורדה ל-Windows (ZIP)</span>
-      </a>
+      </button>
       <a class="magnetic-btn btn-ghost" href="#features">
         <span class="btn-label">מה יש ב-Giftly?</span>
       </a>
@@ -328,9 +415,9 @@
       <h2>מוכנים לשדרג את הלייב?</h2>
       <p class="sub">התקנה בדקה</p>
       <div class="actions-row">
-        <a class="magnetic-btn btn-main" href="Giftly.zip" download="Giftly.zip">
+        <button type="button" class="magnetic-btn btn-main" data-open-download>
           <span class="btn-label">↓ הורדה עכשיו (ZIP)</span>
-        </a>
+        </button>
       </div>
     </div>
   </div>
@@ -341,6 +428,29 @@
     © <span id="y"></span> Giftly · <a href="mailto:you@example.com">צור קשר</a>
   </div>
 </footer>
+
+<!-- חלון סרטון + הבנתי + כפתור הורדה מתחת לסרטון -->
+<div class="dl-modal" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+  <div class="dl-box">
+    <div class="dl-head">
+      <h3 id="dlTitle">הצגה מקדימה לפני הורדה</h3>
+      <button type="button" class="dl-close" id="closeModal" aria-label="סגור">✕</button>
+    </div>
+
+    <div class="video-wrap">
+      <video id="promoVideo" controls muted playsinline preload="metadata">
+        <source src="giftly-install-music.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="dl-footer">
+      <button type="button" class="btn-understood" id="understoodBtn">הבנתי</button>
+      <a class="btn-final-dl" href="Giftly.zip" download="Giftly.zip" id="finalDownloadBtn">
+        ↓ הורדת Giftly.zip
+      </a>
+    </div>
+  </div>
+</div>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
@@ -384,6 +494,46 @@
         label.style.transform = 'translate(0px, 0px)';
       }
     });
+  });
+
+  // פתיחת הסרטון בלחיצה על כפתורי ההורדה + כפתור "הבנתי" + הורדה מתחת לסרטון
+  const modal = document.getElementById('dlModal');
+  const video = document.getElementById('promoVideo');
+  const closeBtn = document.getElementById('closeModal');
+  const understoodBtn = document.getElementById('understoodBtn');
+
+  function openDownloadModal() {
+    understoodBtn.classList.remove('is-confirmed');
+    understoodBtn.textContent = 'הבנתי';
+    modal.classList.add('is-open');
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }
+
+  function closeDownloadModal() {
+    modal.classList.remove('is-open');
+    video.pause();
+  }
+
+  document.querySelectorAll('[data-open-download]').forEach(btn => {
+    btn.addEventListener('click', openDownloadModal);
+  });
+
+  closeBtn.addEventListener('click', closeDownloadModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeDownloadModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeDownloadModal();
+    }
+  });
+
+  understoodBtn.addEventListener('click', () => {
+    understoodBtn.classList.add('is-confirmed');
+    understoodBtn.textContent = '✓ הבנתי';
   });
 </script>
 </body>
