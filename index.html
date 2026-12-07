@@ -244,97 +244,128 @@
   footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);text-align:center;font-size:.9rem}
   footer a{text-decoration:underline;color:#e4e4e7}
 
-  /* חלון סרטון + הבנתי + הורדה */
-  .dl-modal{
-    position:fixed;inset:0;z-index:60;
-    display:none;align-items:center;justify-content:center;
-    padding:20px;
-    background:rgba(0,0,0,.84);
-    backdrop-filter:blur(12px);
-    opacity:0;
-    transition:opacity .22s ease;
+  /* מסך מלא לסרטון + כפתור הורדה בסוף הסרטון */
+  .fs-video-overlay{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:#000000;
   }
-  .dl-modal.is-open{display:flex;opacity:1}
-
-  .dl-box{
-    width:100%;max-width:680px;
-    background:#09090b;
-    border:1px solid var(--border-hover);
-    border-radius:24px;
-    padding:24px;
-    box-shadow:0 28px 80px rgba(0,0,0,.85);
-    transform:translateY(14px) scale(.98);
-    transition:transform .25s cubic-bezier(.16,1,.3,1);
-  }
-  .dl-modal.is-open .dl-box{transform:translateY(0) scale(1)}
-
-  .dl-head{
-    display:flex;align-items:center;justify-content:space-between;
-    margin-bottom:16px;
-  }
-  .dl-head h3{font-size:1.15rem;font-weight:800}
-  .dl-close{
-    width:36px;height:36px;border-radius:10px;
-    background:rgba(255,255,255,.05);
-    border:1px solid var(--border);
-    color:#fff;font-size:1.1rem;cursor:pointer;
-    display:grid;place-items:center;transition:.2s;
-  }
-  .dl-close:hover{background:rgba(255,255,255,.14);border-color:var(--border-hover)}
-
-  .video-wrap{
-    position:relative;
-    border-radius:16px;
-    overflow:hidden;
-    background:#000;
-    border:1px solid var(--border);
-    aspect-ratio:16/9;
-  }
-  .video-wrap video{
-    width:100%;height:100%;display:block;object-fit:cover;
-  }
-
-  .dl-footer{
-    margin-top:18px;
+  .fs-video-overlay.is-open{
     display:flex;
-    flex-direction:column;
-    gap:12px;
   }
-  .btn-understood{
-    width:100%;
-    padding:14px 20px;
-    border-radius:14px;
-    background:#141418;
-    color:#e4e4e7;
-    border:1px solid var(--border-hover);
-    font-weight:700;font-size:1rem;
-    cursor:pointer;transition:.2s;
-  }
-  .btn-understood:hover{background:#1c1c22;border-color:#ffffff}
-  .btn-understood.is-confirmed{
-    background:rgba(255,255,255,.12);
-    border-color:#ffffff;
-    color:#ffffff;
+  .fs-video-overlay video{
+    width:100vw;
+    height:100vh;
+    object-fit:contain;
+    background:#000000;
   }
 
-  .btn-final-dl{
-    width:100%;
-    padding:16px 24px;
-    border-radius:14px;
+  .fs-close{
+    position:fixed;
+    top:20px;
+    left:20px;
+    z-index:110;
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:rgba(15,15,18,.82);
+    border:1px solid var(--border-hover);
+    color:#ffffff;
+    font-size:1.2rem;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    transition:.2s;
+  }
+  .fs-close:hover{
+    background:#ffffff;
+    color:#050507;
+  }
+
+  .fs-unmute{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:110;
+    display:none;
+    padding:10px 16px;
+    border-radius:12px;
     background:#ffffff;
     color:#050507;
     border:1px solid #ffffff;
-    font-weight:900;font-size:1.06rem;
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-weight:800;
+    font-size:.95rem;
+    cursor:pointer;
+  }
+  .fs-unmute.is-visible{
+    display:inline-flex;
+  }
+
+  .fs-end-bar{
+    position:fixed;
+    inset-inline:0;
+    bottom:36px;
+    z-index:110;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    padding:0 20px;
+  }
+  .fs-end-bar.is-visible{
+    display:flex;
+    animation:fadeUp .3s ease;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .fs-download-btn{
+    padding:18px 42px;
+    border-radius:16px;
+    background:#ffffff;
+    color:#050507;
+    border:1px solid #ffffff;
+    font-weight:900;
+    font-size:1.15rem;
+    box-shadow:0 16px 48px rgba(0,0,0,.85);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
     transition:.2s;
   }
-  .btn-final-dl:hover{background:#e4e4e7}
+  .fs-download-btn:hover{
+    background:#e4e4e7;
+    transform:translateY(-2px);
+  }
+
+  .fs-replay-btn{
+    padding:10px 20px;
+    border-radius:12px;
+    background:rgba(10,10,12,.85);
+    color:#e4e4e7;
+    border:1px solid var(--border-hover);
+    font-weight:700;
+    font-size:.92rem;
+    cursor:pointer;
+  }
+  .fs-replay-btn:hover{
+    background:#18181d;
+    color:#ffffff;
+  }
 
   @media (max-width:640px){
     nav ul{display:none}
     .hero{padding:90px 0 76px}
     .magnetic-btn{width:100%}
-    .dl-box{padding:18px}
+    .fs-download-btn{width:100%;justify-content:center}
   }
 </style>
 </head>
@@ -429,26 +460,20 @@
   </div>
 </footer>
 
-<!-- חלון סרטון + הבנתי + כפתור הורדה מתחת לסרטון -->
-<div class="dl-modal" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
-  <div class="dl-box">
-    <div class="dl-head">
-      <h3 id="dlTitle">הצגה מקדימה לפני הורדה</h3>
-      <button type="button" class="dl-close" id="closeModal" aria-label="סגור">✕</button>
-    </div>
+<!-- סרטון מסך מלא עם קול מההתחלה וכפתור הורדה בסוף הסרטון -->
+<div class="fs-video-overlay" id="fsVideoOverlay" aria-modal="true" role="dialog">
+  <button type="button" class="fs-close" id="fsCloseBtn" aria-label="סגור">✕</button>
+  <button type="button" class="fs-unmute" id="fsUnmuteBtn">🔊 הפעל קול</button>
 
-    <div class="video-wrap">
-      <video id="promoVideo" controls muted playsinline preload="metadata">
-        <source src="giftly-install-music.mp4" type="video/mp4">
-      </video>
-    </div>
+  <video id="fsVideo" playsinline preload="auto">
+    <source src="giftly-install-music.mp4" type="video/mp4">
+  </video>
 
-    <div class="dl-footer">
-      <button type="button" class="btn-understood" id="understoodBtn">הבנתי</button>
-      <a class="btn-final-dl" href="Giftly.zip" download="Giftly.zip" id="finalDownloadBtn">
-        ↓ הורדת Giftly.zip
-      </a>
-    </div>
+  <div class="fs-end-bar" id="fsEndBar">
+    <a class="fs-download-btn" href="Giftly.zip" download="Giftly.zip">
+      ↓ הורדת Giftly.zip
+    </a>
+    <button type="button" class="fs-replay-btn" id="fsReplayBtn">↻ הפעל סרטון שוב</button>
   </div>
 </div>
 
@@ -496,44 +521,66 @@
     });
   });
 
-  // פתיחת הסרטון בלחיצה על כפתורי ההורדה + כפתור "הבנתי" + הורדה מתחת לסרטון
-  const modal = document.getElementById('dlModal');
-  const video = document.getElementById('promoVideo');
-  const closeBtn = document.getElementById('closeModal');
-  const understoodBtn = document.getElementById('understoodBtn');
+  // סרטון מסך מלא עם קול מההתחלה + הצגת כפתור הורדה בסוף הסרטון
+  const overlay = document.getElementById('fsVideoOverlay');
+  const fsVideo = document.getElementById('fsVideo');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  const unmuteBtn = document.getElementById('fsUnmuteBtn');
+  const endBar = document.getElementById('fsEndBar');
+  const replayBtn = document.getElementById('fsReplayBtn');
 
-  function openDownloadModal() {
-    understoodBtn.classList.remove('is-confirmed');
-    understoodBtn.textContent = 'הבנתי';
-    modal.classList.add('is-open');
-    video.currentTime = 0;
-    video.play().catch(() => {});
+  function startFullScreenVideo() {
+    endBar.classList.remove('is-visible');
+    unmuteBtn.classList.remove('is-visible');
+    overlay.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+
+    fsVideo.currentTime = 0;
+    fsVideo.muted = false;
+    fsVideo.volume = 1;
+
+    const playPromise = fsVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // במקרה שהדפדפן חסם הפעלה עם קול – מנגן מושתק ומציג כפתור הפעלת קול
+        fsVideo.muted = true;
+        fsVideo.play().catch(() => {});
+        unmuteBtn.classList.add('is-visible');
+      });
+    }
   }
 
-  function closeDownloadModal() {
-    modal.classList.remove('is-open');
-    video.pause();
+  function closeFullScreenVideo() {
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    fsVideo.pause();
   }
 
   document.querySelectorAll('[data-open-download]').forEach(btn => {
-    btn.addEventListener('click', openDownloadModal);
+    btn.addEventListener('click', startFullScreenVideo);
   });
 
-  closeBtn.addEventListener('click', closeDownloadModal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeDownloadModal();
+  unmuteBtn.addEventListener('click', () => {
+    fsVideo.muted = false;
+    fsVideo.volume = 1;
+    fsVideo.play().catch(() => {});
+    unmuteBtn.classList.remove('is-visible');
   });
+
+  fsVideo.addEventListener('ended', () => {
+    endBar.classList.add('is-visible');
+  });
+
+  replayBtn.addEventListener('click', () => {
+    startFullScreenVideo();
+  });
+
+  closeBtn.addEventListener('click', closeFullScreenVideo);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeDownloadModal();
+    if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+      closeFullScreenVideo();
     }
-  });
-
-  understoodBtn.addEventListener('click', () => {
-    understoodBtn.classList.add('is-confirmed');
-    understoodBtn.textContent = '✓ הבנתי';
   });
 </script>
 </body>
