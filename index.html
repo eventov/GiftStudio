@@ -3,40 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GiftStudio – הורדה</title>
-<meta name="description" content="GiftStudio – התראות, אפקטים ווידג׳טים לשידורי TikTok LIVE">
-<meta property="og:title" content="GiftStudio">
-<meta property="og:description" content="GiftStudio – התראות, אפקטים ווידג׳טים לשידורי TikTok LIVE">
+<title>Giftly – לא זמין כרגע</title>
+<meta name="description" content="Giftly – התראות, אפקטים וווידג׳טים לשידורי TikTok LIVE (לא זמין כרגע)">
+<meta property="og:title" content="Giftly">
+<meta property="og:description" content="Giftly – התראות, אפקטים וווידג׳טים לשידורי TikTok LIVE (לא זמין כרגע)">
 <meta property="og:image" content="icon.ico">
 <link rel="icon" href="icon.ico">
 <style>
   :root{
-    --bg:#0b0b12; --card:#151522; --text:#f2f2f7; --muted:#a0a0b8;
-    --accent:#ff2d6f; --accent2:#22d3ee;
+    --bg:#090910;
+    --card:#141422;
+    --card-hover:#19192b;
+    --text:#f5f5fa;
+    --muted:#a4a4be;
+    --accent:#ff2d6f;
+    --accent2:#22d3ee;
+    --warn:#fbbf24;
+    --border:#25253d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 
-  nav{position:sticky;top:0;z-index:10;background:rgba(11,11,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid #22223a}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:10px}
-  .logo img{width:32px;height:32px;border-radius:8px}
-  nav ul{list-style:none;display:flex;gap:24px;color:var(--muted)}
+  /* סרגל עליון */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(9,9,16,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:900;font-size:1.35rem;display:flex;align-items:center;gap:10px;letter-spacing:.3px}
+  .logo img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 16px rgba(255,45,111,.25)}
+  .nav-pill{
+    font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;
+    background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.35);
+  }
+  nav ul{list-style:none;display:flex;gap:26px;color:var(--muted)}
+  nav ul a{transition:.2s}
   nav ul a:hover{color:var(--text)}
 
-  .hero{text-align:center;padding:110px 0 90px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-40%;background:
-    radial-gradient(circle at 30% 30%,rgba(255,45,111,.25),transparent 40%),
-    radial-gradient(circle at 70% 60%,rgba(34,211,238,.2),transparent 40%);z-index:-1}
-  .hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.15;margin-bottom:18px}
-  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:1.2rem;max-width:620px;margin:0 auto 36px}
+  /* אזור פתיחה */
+  .hero{
+    text-align:center;
+    padding:110px 0 92px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-40%;z-index:-2;
+    background:
+      radial-gradient(circle at 25% 28%,rgba(255,45,111,.26),transparent 42%),
+      radial-gradient(circle at 75% 62%,rgba(34,211,238,.22),transparent 42%),
+      radial-gradient(circle at 50% 15%,rgba(168,85,247,.16),transparent 45%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(circle at center,black 35%,transparent 80%);
+  }
 
+  .status-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 18px;border-radius:999px;
+    background:rgba(251,191,36,.12);
+    border:1px solid rgba(251,191,36,.4);
+    color:var(--warn);
+    font-weight:800;font-size:.95rem;
+    margin-bottom:22px;
+    box-shadow:0 0 24px rgba(251,191,36,.12);
+  }
+  .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--warn);
+    box-shadow:0 0 10px var(--warn);
+  }
+
+  .hero h1{font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.15;margin-bottom:18px;font-weight:900}
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--accent),#a855f7,var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);font-size:1.18rem;max-width:650px;margin:0 auto 34px}
+
+  /* טקסט צבעוני מעל כפתור ההורדה */
   .free-promo{
-    font-size:clamp(1.8rem,4vw,2.6rem);
+    font-size:clamp(1.85rem,4vw,2.65rem);
     font-weight:900;
     margin-bottom:14px;
     background:linear-gradient(90deg,#ff2d6f,#fbbf24,#22d3ee,#a855f7);
@@ -45,55 +107,129 @@
     background-clip:text;
     color:transparent;
     animation:shine 3s linear infinite;
-    text-shadow:0 0 25px rgba(255,45,111,.25);
+    filter:drop-shadow(0 0 16px rgba(255,45,111,.22));
   }
   @keyframes shine{
     to{background-position:200% center}
   }
 
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:14px;font-weight:700;font-size:1.1rem;transition:.2s}
-  .btn-main{background:linear-gradient(90deg,var(--accent),#ff5c8a);color:#fff;box-shadow:0 10px 30px rgba(255,45,111,.35)}
+  .unavailable-note{
+    color:#fde68a;
+    background:rgba(251,191,36,.08);
+    border:1px solid rgba(251,191,36,.25);
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:12px;
+    font-size:.98rem;
+    font-weight:600;
+    margin-bottom:18px;
+  }
+
+  .actions-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 34px;border-radius:14px;
+    font-weight:800;font-size:1.08rem;transition:.22s;
+  }
+  .btn-main{
+    background:linear-gradient(90deg,var(--accent),#ff5c8a);
+    color:#fff;
+    box-shadow:0 10px 30px rgba(255,45,111,.35);
+  }
   .btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,45,111,.5)}
-  .btn-ghost{border:1px solid #33334d;color:var(--text);margin-inline-start:12px}
-  .btn-ghost:hover{background:#1c1c2c}
-  .small{color:var(--muted);font-size:.9rem;margin-top:16px}
+  .btn-disabled{
+    background:linear-gradient(90deg,#2a2a3f,#212133);
+    color:#b8b8d0;
+    border:1px solid #3a3a54;
+    box-shadow:none;
+    cursor:not-allowed;
+    opacity:.88;
+  }
+  .btn-disabled:hover{transform:none;box-shadow:none}
 
-  section{padding:80px 0}
-  h2{font-size:2.2rem;text-align:center;margin-bottom:12px}
-  .sub{text-align:center;color:var(--muted);margin-bottom:48px}
+  .btn-ghost{border:1px solid #34344e;color:var(--text);background:rgba(20,20,34,.5)}
+  .btn-ghost:hover{background:#1c1c2e;border-color:#4b4b6e;transform:translateY(-2px)}
+  .small{color:var(--muted);font-size:.92rem;margin-top:18px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid #23233a;border-radius:18px;padding:28px;transition:.2s}
-  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
-  .card .ic{font-size:2rem;margin-bottom:12px}
-  .card h3{margin-bottom:8px}
-  .card p{color:var(--muted)}
+  section{padding:82px 0}
+  h2{font-size:2.2rem;text-align:center;margin-bottom:10px;font-weight:800}
+  .sub{text-align:center;color:var(--muted);margin-bottom:46px}
 
-  .steps{counter-reset:s;display:grid;gap:16px;max-width:700px;margin:0 auto}
-  .step{background:var(--card);border-radius:16px;padding:22px 26px;display:flex;gap:18px;align-items:center}
-  .step::before{counter-increment:s;content:counter(s);flex:none;width:44px;height:44px;border-radius:50%;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .card{
+    background:linear-gradient(180deg,rgba(22,22,36,.95),rgba(17,17,28,.95));
+    border:1px solid var(--border);
+    border-radius:20px;padding:28px;transition:.25s;
+  }
+  .card:hover{
+    transform:translateY(-5px);
+    background:var(--card-hover);
+    border-color:rgba(255,45,111,.55);
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+  .card .ic{
+    width:48px;height:48px;border-radius:14px;
+    display:grid;place-items:center;font-size:1.5rem;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+    margin-bottom:14px;
+  }
+  .card h3{margin-bottom:8px;font-size:1.15rem}
+  .card p{color:var(--muted);font-size:.98rem}
 
-  details{background:var(--card);border-radius:14px;padding:18px 22px;margin-bottom:12px;max-width:760px;margin-inline:auto}
-  summary{cursor:pointer;font-weight:700}
+  .steps{counter-reset:s;display:grid;gap:16px;max-width:720px;margin:0 auto}
+  .step{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:18px;padding:22px 26px;
+    display:flex;gap:18px;align-items:center;
+  }
+  .step::before{
+    counter-increment:s;content:counter(s);flex:none;
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:#fff;
+  }
+
+  details{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:18px 22px;margin-bottom:12px;
+    max-width:760px;margin-inline:auto;transition:.2s;
+  }
+  details[open]{border-color:rgba(34,211,238,.45)}
+  summary{cursor:pointer;font-weight:700;list-style:none}
+  summary::-webkit-details-marker{display:none}
   details p{color:var(--muted);margin-top:10px}
 
-  .cta{text-align:center;background:linear-gradient(135deg,#1a1027,#0f1f2a);border-radius:28px;padding:64px 24px}
+  .cta{
+    text-align:center;
+    background:linear-gradient(135deg,#1b1029,#0f202c);
+    border:1px solid #2e2c49;
+    border-radius:28px;padding:64px 24px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
 
-  footer{border-top:1px solid #22223a;padding:30px 0;color:var(--muted);text-align:center;font-size:.9rem}
+  footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);text-align:center;font-size:.92rem}
   footer a{text-decoration:underline}
 
-  @media (max-width:640px){nav ul{display:none}.btn-ghost{margin:12px 0 0}}
+  @media (max-width:640px){
+    nav ul{display:none}
+    .hero{padding:88px 0 74px}
+    .btn{width:100%;justify-content:center}
+  }
 </style>
 </head>
 <body id="top">
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="logo"><img src="icon.ico" alt="" onerror="this.style.display='none'">GiftStudio</a>
+    <a href="#top" class="logo">
+      <img src="icon.ico" alt="" onerror="this.style.display='none'">
+      <span>Giftly</span>
+      <span class="nav-pill">לא זמין כרגע</span>
+    </a>
     <ul>
       <li><a href="#features">תכונות</a></li>
-      <li><a href="#how">איך מתחילים</a></li>
+      <li><a href="#how">איך זה עובד</a></li>
       <li><a href="#faq">שאלות</a></li>
     </ul>
   </div>
@@ -101,39 +237,42 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1>תהפכו כל מתנה בלייב<br><span>לשואו על המסך</span></h1>
-    <p>GiftStudio היא תוכנה נלווית ל-TikTok LIVE Studio שמוסיפה לשידור התראות, אפקטים וווידג'טים, שמגיבים בזמן אמת למתנות, לעוקבים ולצ'אט.</p>
+    <div class="status-badge"><span class="dot"></span> Giftly אינו זמין כרגע להורדה או לשימוש</div>
+    <h1>תהפכו כל מתנה בלייב<br><span>לשואו על המסך עם Giftly</span></h1>
+    <p>Giftly היא תוכנה נלווית ל-TikTok LIVE Studio שמוסיפה לשידור התראות, אפקטים וווידג'טים שמגיבים בזמן אמת למתנות, לעוקבים ולצ'אט. שימו לב: השירות אינו זמין כרגע.</p>
 
     <div class="free-promo">חינם לשבוע!!!</div>
+    <div class="unavailable-note">ההורדה והשירות מושבתים זמנית — Giftly לא זמין כרגע</div>
 
-    <!-- הקובץ GiftStudio.zip צריך להיות באותה תיקייה כמו index.html -->
-    <a class="btn btn-main" href="GiftStudio.zip" download="GiftStudio.zip" id="download">⬇ הורדת חבילת GiftStudio (ZIP)</a>
-    <a class="btn btn-ghost" href="#features">מה יש בה?</a>
-    <div class="small">גרסה 1.0.0 · Windows 10/11 · חבילת ZIP</div>
+    <div class="actions-row">
+      <a class="btn btn-disabled" href="javascript:void(0)" aria-disabled="true" onclick="event.preventDefault();return false;" id="download">⛔ לא זמין כרגע</a>
+      <a class="btn btn-ghost" href="#features">מה יש ב-Giftly?</a>
+    </div>
+    <div class="small">Giftly · סטטוס נוכחי: לא זמין כרגע</div>
   </div>
 </header>
 
 <section id="features">
   <div class="wrap">
-    <h2>מה היא יודעת לעשות</h2>
-    <p class="sub">כל מה שצריך, בלי סיבוכים</p>
+    <h2>מה Giftly יודעת לעשות</h2>
+    <p class="sub">כל מה שצריך לשידור חי, כשתחזור לפעילות</p>
     <div class="grid">
-      <div class="card"><div class="ic">🎁</div><h3>התראות מתנות</h3><p>כל מתנה, עוקב חדש או שיתוף מופיעים על המסך עם השם של הצופה, אנימציה וסאונד.</p></div>
+      <div class="card"><div class="ic">🎁</div><h3>התראות מתנות</h3><p>כל מתנה, עוקב חדש או שיתוף מופיעים על המסך עם שם הצופה, אנימציה וסאונד.</p></div>
       <div class="card"><div class="ic">⚡</div><h3>אפקטים לפי אירוע</h3><p>מגדירים מה קורה כשנשלחת מתנה מסוימת או כשכותבים פקודה בצ'אט: אפקט, סרטון או סאונד.</p></div>
       <div class="card"><div class="ic">🏆</div><h3>ווידג'טים ללייב</h3><p>תורם מוביל, מונה עוקבים ועוד ווידג'טים שמתעדכנים לבד במהלך השידור.</p></div>
-      <div class="card"><div class="ic">🎥</div><h3>מתחבר ל-LIVE Studio</h3><p>מדביקים קישור אחד כמקור ב-TikTok LIVE Studio, וזה עובד. בלי הגדרות מסובכות.</p></div>
+      <div class="card"><div class="ic">🎥</div><h3>מתחבר ל-LIVE Studio</h3><p>מדביקים קישור אחד כמקור ב-TikTok LIVE Studio, וזה עובד בלי הגדרות מסובכות.</p></div>
     </div>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
-    <h2>מתחילים בשלוש דקות</h2>
-    <p class="sub">שלושה צעדים פשוטים</p>
+    <h2>איך זה אמור לעבוד</h2>
+    <p class="sub">כאשר Giftly זמינה, ההתחלה פשוטה ומהירה</p>
     <div class="steps">
-      <div class="step">מורידים את GiftStudio.zip, מחלצים את התיקייה ומפעילים את GiftStudio.exe</div>
-      <div class="step">מתחברים עם שם המשתמש שלכם בטיקטוק ובוחרים אפקטים</div>
-      <div class="step">מדביקים את הקישור כמקור ב-TikTok LIVE Studio ועולים לייב!</div>
+      <div class="step">מורידים את חבילת Giftly, מחלצים את התיקייה ומפעילים את התוכנה</div>
+      <div class="step">מתחברים עם שם המשתמש בטיקטוק ובוחרים התראות ואפקטים</div>
+      <div class="step">מדביקים את הקישור כמקור ב-TikTok LIVE Studio ועולים לייב</div>
     </div>
   </div>
 </section>
@@ -141,11 +280,10 @@
 <section id="faq">
   <div class="wrap">
     <h2>שאלות נפוצות</h2>
-    <p class="sub">&nbsp;</p>
-    <details><summary>כמה זה עולה?</summary><p> בלבד (חינם! חינם! חינם!).</p></details>
-    <details><summary>איך מפעילים את התוכנה אחרי ההורדה?</summary><p>מחלצים את קובץ ה-ZIP לתיקייה רגילה במחשב, נכנסים לתיקיית Gift Studio ומפעילים את GiftStudio.exe.</p></details>
-    <details><summary>Windows הציג אזהרה בהתקנה, זה בסדר?</summary><p>כן. האזהרה מופיעה כי האפליקציה חדשה ועדיין לא חתומה דיגיטלית. לוחצים "מידע נוסף" ואז "הפעל בכל זאת".</p></details>
-    <details><summary>על אילו מערכות זה עובד?</summary><p>Windows 10 ו-11, יחד עם TikTok LIVE Studio.</p></details>
+    <p class="sub">מידע חשוב על הזמינות הנוכחית של Giftly</p>
+    <details open><summary>האם Giftly זמין עכשיו?</summary><p>לא, Giftly לא זמין כרגע וההורדה אינה פעילה בשלב זה.</p></details>
+    <details><summary>מה השם החדש של המערכת?</summary><p>מעכשיו קוראים לזה Giftly.</p></details>
+    <details><summary>מה לגבי המבצע והמחיר?</summary><p>מופיע מבצע "חינם לשבוע!!!", אך השירות אינו זמין כרגע להפעלה או הורדה.</p></details>
     <details><summary>צריך לתת את הסיסמה של טיקטוק?</summary><p>לא. מספיק שם המשתמש.</p></details>
   </div>
 </section>
@@ -153,17 +291,18 @@
 <section>
   <div class="wrap">
     <div class="cta">
-      <h2>מוכנים לשדרג את הלייב?</h2>
-      <p class="sub">התקנה בדקה</p>
+      <h2>Giftly לא זמין כרגע</h2>
+      <p class="sub">הגישה להורדה מושבתת זמנית</p>
       <div class="free-promo">חינם לשבוע!!!</div>
-      <a class="btn btn-main" href="GiftStudio.zip" download="GiftStudio.zip">⬇ הורדה עכשיו (ZIP)</a>
+      <div class="unavailable-note">כרגע לא ניתן להוריד או להתקין את Giftly</div><br>
+      <a class="btn btn-disabled" href="javascript:void(0)" aria-disabled="true" onclick="event.preventDefault();return false;">⛔ לא זמין כרגע</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    © <span id="y"></span> GiftStudio · <a href="mailto:you@example.com">צור קשר</a>
+    © <span id="y"></span> Giftly · לא זמין כרגע · <a href="mailto:you@example.com">צור קשר</a>
   </div>
 </footer>
 
