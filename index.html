@@ -294,7 +294,8 @@
     <div class="free-promo">חינם לשבוע!!!</div>
 
     <div class="actions-row">
-      <a class="magnetic-btn btn-main" href="GiftStudio.zip" download="GiftStudio.zip" id="download">
+      <!-- הקובץ Giftly.zip צריך להיות באותה תיקייה כמו index.html -->
+      <a class="magnetic-btn btn-main" href="Giftly.zip" download="Giftly.zip" id="download">
         <span class="btn-label">⬇ הורדה ל-Windows (ZIP)</span>
       </a>
       <a class="magnetic-btn btn-ghost" href="#features">
@@ -323,7 +324,7 @@
     <h2>מתחילים בשלוש דקות</h2>
     <p class="sub">שלושה צעדים פשוטים</p>
     <div class="steps">
-      <div class="step">מורידים את GiftStudio.zip, מחלצים את התיקייה ומפעילים את GiftStudio.exe</div>
+      <div class="step">מורידים את Giftly.zip, מחלצים את התיקייה ומפעילים את GiftStudio.exe</div>
       <div class="step">מתחברים עם שם המשתמש שלכם בטיקטוק ובוחרים אפקטים</div>
       <div class="step">מדביקים את הקישור כמקור ב-TikTok LIVE Studio ועולים לייב!</div>
     </div>
@@ -334,7 +335,7 @@
   <div class="wrap">
     <h2>שאלות נפוצות</h2>
     <p class="sub">&nbsp;</p>
-    <details><summary>איך מפעילים את Giftly אחרי ההורדה?</summary><p>מחלצים את קובץ ה-ZIP לתיקייה במחשב, נכנסים לתיקיית Gift Studio ומפעילים את GiftStudio.exe.</p></details>
+    <details><summary>איך מפעילים את Giftly אחרי ההורדה?</summary><p>מחלצים את Giftly.zip לתיקייה במחשב, נכנסים לתיקיית Gift Studio ומפעילים את GiftStudio.exe.</p></details>
     <details><summary>Windows הציג אזהרה בהתקנה, זה בסדר?</summary><p>כן. האזהרה מופיעה כי האפליקציה חדשה ועדיין לא חתומה דיגיטלית. לוחצים "מידע נוסף" ואז "הפעל בכל זאת".</p></details>
     <details><summary>על אילו מערכות זה עובד?</summary><p>Windows 10 ו-11, יחד עם TikTok LIVE Studio.</p></details>
     <details><summary>צריך לתת את הסיסמה של טיקטוק?</summary><p>לא. מספיק שם המשתמש.</p></details>
@@ -348,7 +349,7 @@
       <p class="sub">התקנה בדקה</p>
       <div class="free-promo">חינם לשבוע!!!</div>
       <div class="actions-row">
-        <a class="magnetic-btn btn-main" href="GiftStudio.zip" download="GiftStudio.zip">
+        <a class="magnetic-btn btn-main" href="Giftly.zip" download="Giftly.zip">
           <span class="btn-label">⬇ הורדה עכשיו (ZIP)</span>
         </a>
       </div>
@@ -378,11 +379,9 @@
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
 
-      // מיקום הברק הפנימי
       btn.style.setProperty('--mx', `${x}px`);
       btn.style.setProperty('--my', `${y}px`);
 
-      // חישוב משיכה ומתיחה עדינה לכיוון העכבר
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
       const deltaX = (x - centerX) / centerX;
